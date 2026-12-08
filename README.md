@@ -102,6 +102,15 @@ be stored in a git-ignored `lantern.config.json`:
 { "server": "http://192.168.1.10:8096", "device": "tv" }
 ```
 
+### New versions
+
+Once a day at most, Lantern asks GitHub for the number of the latest release; nothing about you or your library is
+sent (the browser adds its usual headers, such as the address the web app is served from). When a newer
+one is out, a dot appears on the profile button and **Settings › About** says so: with a link to the release on a
+computer or a phone, with where to get it on the TV (install the new `.ipk` as above; settings are kept). The web
+app is updated with `git pull` then `npm run deploy:mac` (or `npm run build`). **Check for new versions**, in the
+same section, turns it off on that device.
+
 ### Summaries in the interface language
 
 Jellyfin keeps one summary per title, in the library's metadata language. To show summaries in the other
@@ -151,10 +160,12 @@ src/player     player, device profile, subtitles
 src/fx         motion, sounds and music, ambient color, transitions, live thumbnails, TV power
 src/nav        TV remote navigation
 src/pages      pages (home, library, details, search, settings, profiles)
+src/state      appearance settings, new versions
 src/themes     style definitions
 src/styles     CSS (styles are split into palette, typography and shape layers)
 scripts        static server, macOS service, webOS packaging, icons, cursors
 webos          webOS app manifest and icons
+tests          tests of the pure logic (npm test)
 ```
 
 ## More tools by Bouliw

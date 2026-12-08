@@ -138,7 +138,12 @@ img[data-ready="1"] { opacity: 1; transition: opacity 0.35s ease; }
 .header-right { margin-left: auto; display: flex; align-items: center; gap: 0.8vw; }
 .avatar { display: inline-grid; place-items: center; border-radius: var(--btn-radius); color: #fff; font-weight: 800; font-family: var(--font-head); }
 [data-shape] .avatar { border-radius: min(var(--radius), 8px); }
-.avatar-btn { display: inline-flex; border-radius: 6px; }
+.avatar-btn { display: inline-flex; border-radius: 6px; position: relative; }
+.update-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); flex: none; box-shadow: 0 0 0 2px var(--bg, #141414); }
+.avatar-btn .update-dot { position: absolute; top: -0.2rem; right: -0.2rem; }
+.update-note { display: flex; align-items: baseline; gap: 0.6rem; margin: 0.4rem 0 0.8rem; color: var(--text); font-size: 0.95rem; }
+.update-note .update-dot { transform: translateY(-0.05rem); }
+.update-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
 
 [data-platform="touch"] .brand-word { display: none; }
 [data-platform="touch"] .nav { gap: 4vw; }

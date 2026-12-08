@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect } from 'preact/hooks';
 import { serverUrl, session, setServer } from './api/client';
 import { catalog, catalogError, loadCatalog } from './api/catalog';
 import { loadProfileAppearance } from './state/settings';
+import { checkForUpdates } from './state/updates';
 import { loadOverviews } from './api/overviews';
 import { recall, route, goBack } from './router';
 import { t } from './i18n';
@@ -52,6 +53,14 @@ export function App() {
     void loadProfileAppearance();
     void loadOverviews();
   }, [s?.userId, s?.token]);
+
+  // New versions: asked at most once a day (the answer is kept), at launch and when coming back.
+  useEffect(() => {
+    void checkForUpdates();
+    const on = () => document.visibilityState === 'visible' && void checkForUpdates();
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, []);
 
   // Refresh when coming back to the app (watched state, new arrivals).
   useEffect(() => {

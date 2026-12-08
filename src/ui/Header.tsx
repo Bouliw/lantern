@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { route } from '../router';
 import { session } from '../api/client';
 import { t } from '../i18n';
+import { newerVersion } from '../state/updates';
 import { IconSearch } from './icons';
 
 export function LanternMark({ size = 26 }: { size?: number }) {
@@ -55,8 +56,14 @@ export function Header() {
         <a href="#/search" data-nav class={'icon-btn' + (path.startsWith('/search') ? ' active' : '')} aria-label={t('nav.search')}>
           <IconSearch />
         </a>
-        <a href="#/settings" data-nav class="avatar-btn" aria-label={t('nav.settings')}>
+        <a
+          href="#/settings"
+          data-nav
+          class="avatar-btn"
+          aria-label={newerVersion.value ? `${t('nav.settings')}. ${t('nav.updateAvailable')}` : t('nav.settings')}
+        >
           <Avatar name={session.value?.userName ?? '?'} />
+          {newerVersion.value && <span class="update-dot" aria-hidden="true" />}
         </a>
       </div>
     </header>

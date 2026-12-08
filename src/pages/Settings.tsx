@@ -18,6 +18,8 @@ import {
   setSaverMinutes,
 } from '../state/settings';
 import { ACCENT_CHOICES, THEMES, THEME_ACCENT, type ThemeId } from '../themes/themes';
+import { checkUpdates, newerVersion, setCheckUpdates } from '../state/updates';
+import { RELEASES_URL, releasePage } from '../state/versions';
 import { IconCheck } from '../ui/icons';
 
 function Section({ title, children }: { title: string; children: ComponentChildren }) {
@@ -61,6 +63,27 @@ function Segmented<T extends string>({
         ))}
       </div>
     </div>
+  );
+}
+
+/** A newer version, when one is out: a link to its release, or on the TV where to get it. */
+function UpdateNote() {
+  const version = newerVersion.value;
+  if (!version) return null;
+  return (
+    <p class="update-note">
+      <span class="update-dot" aria-hidden="true" />
+      <span>
+        {t('settings.updateAvailable', { version })}{' '}
+        {isTV ? (
+          t('settings.updateTv', { url: RELEASES_URL.replace('https://', '') })
+        ) : (
+          <a href={releasePage(version) ?? RELEASES_URL} target="_blank" rel="noopener noreferrer" data-nav>
+            {t('settings.updateWeb')}
+          </a>
+        )}
+      </span>
+    </p>
   );
 }
 
@@ -398,6 +421,17 @@ export function Settings() {
 
       <Section title={t('settings.about')}>
         <p class="setting-hint">Lantern {APP_VERSION}</p>
+        <UpdateNote />
+        <Segmented
+          label={t('settings.updates')}
+          value={checkUpdates.value ? 'on' : 'off'}
+          options={[
+            { value: 'on', label: t('settings.on') },
+            { value: 'off', label: t('settings.off') },
+          ]}
+          onChange={(v) => setCheckUpdates(v === 'on')}
+        />
+        <p class="setting-hint">{t('settings.updatesHint')}</p>
       </Section>
     </main>
   );

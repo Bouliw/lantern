@@ -25,7 +25,7 @@ if (!token) {
 }
 
 const headers = {
-  Authorization: `MediaBrowser Client="Lantern", Device="server", DeviceId="lantern-localize", Version="0.1.0", Token="${token}"`,
+  Authorization: `MediaBrowser Client="Lantern", Device="server", DeviceId="lantern-localize", Version="${JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version}", Token="${token}"`,
   'Content-Type': 'application/json',
 };
 async function api(method, path, body) {
