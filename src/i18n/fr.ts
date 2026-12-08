@@ -7,6 +7,7 @@ export const fr: Record<StringKey, string> = {
   'nav.films': 'Films',
   'nav.search': 'Recherche',
   'nav.settings': 'Réglages',
+  'nav.updateAvailable': 'Une nouvelle version est sortie',
 
   'common.loading': 'Chargement…',
   'common.retry': 'Réessayer',
@@ -139,6 +140,11 @@ export const fr: Record<StringKey, string> = {
   'settings.changeServer': 'Changer de serveur',
   'settings.reset': "Réinitialiser l'apparence",
   'settings.about': 'À propos',
+  'settings.updates': 'Rechercher les nouvelles versions',
+  'settings.updatesHint': 'Une fois par jour, Lantern demande à GitHub le numéro de la dernière version. Rien d’autre n’est envoyé.',
+  'settings.updateAvailable': 'Lantern {version} est sortie.',
+  'settings.updateWeb': 'Voir les nouveautés',
+  'settings.updateTv': 'Installe-la depuis un ordinateur : {url}',
 
   'theme.classic': 'Classique',
   'theme.eva': 'Eva',
