@@ -139,7 +139,7 @@ export const en = {
   'settings.reset': 'Reset appearance',
   'settings.about': 'About',
   'settings.updates': 'Check for new versions',
-  'settings.updatesHint': 'Once a day, Lantern asks GitHub for the number of the latest version. Nothing else is sent.',
+  'settings.updatesHint': 'Once a day, Lantern asks GitHub for the number of the latest version. Nothing about you or your library is sent.',
   'settings.updateAvailable': 'Lantern {version} is out.',
   'settings.updateWeb': 'See what’s new',
   'settings.updateTv': 'Install it from a computer: {url}',

@@ -104,7 +104,8 @@ be stored in a git-ignored `lantern.config.json`:
 
 ### New versions
 
-Once a day at most, Lantern asks GitHub for the number of the latest release, and sends nothing else. When a newer
+Once a day at most, Lantern asks GitHub for the number of the latest release; nothing about you or your library is
+sent (the browser adds its usual headers, such as the address the web app is served from). When a newer
 one is out, a dot appears on the profile button and **Settings › About** says so: with a link to the release on a
 computer or a phone, with where to get it on the TV (install the new `.ipk` as above; settings are kept). The web
 app is updated with `git pull` then `npm run deploy:mac` (or `npm run build`). **Check for new versions**, in the

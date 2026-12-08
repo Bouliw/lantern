@@ -1,9 +1,11 @@
 import { signal } from '@preact/signals';
 import { deviceLabel, isPackaged } from '../platform';
 import type { PublicUser } from './types';
+import { version } from '../../package.json';
 
 export const APP_NAME = 'Lantern';
-export const APP_VERSION = '0.1.0';
+/** One version for the app, the webOS package and the update check: package.json's. */
+export const APP_VERSION: string = version;
 
 const K = {
   server: 'lantern.server',

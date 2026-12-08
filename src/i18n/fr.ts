@@ -141,7 +141,7 @@ export const fr: Record<StringKey, string> = {
   'settings.reset': "Réinitialiser l'apparence",
   'settings.about': 'À propos',
   'settings.updates': 'Rechercher les nouvelles versions',
-  'settings.updatesHint': 'Une fois par jour, Lantern demande à GitHub le numéro de la dernière version. Rien d’autre n’est envoyé.',
+  'settings.updatesHint': 'Une fois par jour, Lantern demande à GitHub le numéro de la dernière version. Rien sur toi ni sur ta médiathèque n’est envoyé.',
   'settings.updateAvailable': 'Lantern {version} est sortie.',
   'settings.updateWeb': 'Voir les nouveautés',
   'settings.updateTv': 'Installe-la depuis un ordinateur : {url}',
