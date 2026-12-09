@@ -1,7 +1,9 @@
 // Service worker: app shell + artwork cache.
 // Artwork is cache-first (Jellyfin image URLs carry a tag, so a new image means a new URL).
-// The app shell is network-first for HTML and cache-first for hashed assets.
-const SHELL = 'lantern-shell-v1';
+// The app shell is network-first for HTML and JSON (overviews.json changes without changing its name)
+// and cache-first for hashed assets; the shell cache is trimmed so old builds do not pile up.
+const SHELL = 'lantern-shell-v2';
+const SHELL_LIMIT = 300;
 const ART = 'lantern-art-v1';
 const ART_LIMIT = 800;
 
@@ -23,11 +25,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.origin !== self.location.origin) return;
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/') || url.pathname.endsWith('.webmanifest')) {
+  if (req.mode === 'navigate' || /(\.html|\/|\.webmanifest|\.json)$/.test(url.pathname)) {
     event.respondWith(networkFirst(SHELL, req));
     return;
   }
-  event.respondWith(cacheFirst(SHELL, req, false));
+  event.respondWith(cacheFirst(SHELL, req, true));
 });
 
 async function cacheFirst(name, req, trim) {
@@ -36,7 +38,7 @@ async function cacheFirst(name, req, trim) {
   if (hit) return hit;
   const res = await fetch(req);
   if (res && (res.ok || res.type === 'opaque')) {
-    cache.put(req, res.clone()).then(() => trim && trimCache(cache));
+    cache.put(req, res.clone()).then(() => trim && trimCache(cache, name === ART ? ART_LIMIT : SHELL_LIMIT));
   }
   return res;
 }
@@ -55,12 +57,12 @@ async function networkFirst(name, req) {
 }
 
 let trimming = false;
-async function trimCache(cache) {
+async function trimCache(cache, limit) {
   if (trimming) return;
   trimming = true;
   try {
     const keys = await cache.keys();
-    const extra = keys.length - ART_LIMIT;
+    const extra = keys.length - limit;
     for (let i = 0; i < extra; i++) await cache.delete(keys[i]);
   } finally {
     trimming = false;

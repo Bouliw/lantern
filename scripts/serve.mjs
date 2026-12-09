@@ -3,7 +3,7 @@
 // Usage: node scripts/serve.mjs [--port 8097] [--dir dist]
 import { createServer } from 'node:http';
 import { createReadStream, readFileSync, statSync } from 'node:fs';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, isAbsolute, join, normalize, relative, resolve } from 'node:path';
 import { createGzip } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
@@ -36,25 +36,36 @@ const COMPRESS = new Set(['.html', '.js', '.mjs', '.css', '.json', '.webmanifest
 // Optional summaries file produced by scripts/localize-overviews.mjs (read by TVs too, hence CORS).
 const overviews = opt('overviews', null);
 
+// The packaged TV app runs from a file:// page, whose requests carry the origin "null": that is the only
+// other origin allowed to read the summaries, so another site open in a browser cannot list the library.
+const cors = (req) => (req.headers.origin === 'null' ? { 'Access-Control-Allow-Origin': 'null', Vary: 'Origin' } : { Vary: 'Origin' });
+
 createServer((req, res) => {
-  let path = decodeURIComponent((req.url || '/').split('?')[0]);
+  let path;
+  try {
+    path = decodeURIComponent((req.url || '/').split('?')[0]);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain' }).end('Bad request');
+    return;
+  }
   if (path === '/overviews.json' && overviews) {
     try {
       const body = readFileSync(overviews);
       res.writeHead(200, {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'no-cache',
-        'Access-Control-Allow-Origin': '*',
+        ...cors(req),
       });
       res.end(body);
     } catch {
-      res.writeHead(404, { 'Access-Control-Allow-Origin': '*' }).end();
+      res.writeHead(404, cors(req)).end();
     }
     return;
   }
   if (path.endsWith('/')) path += 'index.html';
   const file = normalize(join(root, path));
-  if (!file.startsWith(root)) {
+  const inside = relative(root, file);
+  if (inside.startsWith('..') || isAbsolute(inside)) {
     res.writeHead(403).end();
     return;
   }
